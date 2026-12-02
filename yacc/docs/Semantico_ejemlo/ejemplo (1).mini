@@ -1,0 +1,7 @@
+program ejemploMiniLang
+{
+
+    const PI = 3.14;
+    const MAX = 10;
+
+}
