@@ -1,0 +1,4 @@
+program ejemplo {
+    const PI = 3.14;
+    const MAX = 20;
+}

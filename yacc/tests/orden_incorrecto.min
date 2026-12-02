@@ -1,0 +1,4 @@
+program orden {
+    var valor:int;
+    const TARDE = 3;
+}

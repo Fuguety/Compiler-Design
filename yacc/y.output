@@ -1,0 +1,1790 @@
+Grammar
+
+    0 $accept: raiz_programa_ml $end
+
+    1 raiz_programa_ml: PROGRAM ID '{' declaraciones_constantes declaraciones_variables instrucciones '}'
+
+    2 declaraciones_constantes: ε
+    3                         | declaraciones_constantes declaracion_constante
+
+    4 declaracion_constante: CONST ID '=' valor_constante ';'
+    5                      | CONST error ';'
+
+    6 valor_constante: CTE_ENTERA
+    7                | CTE_REAL
+    8                | CTE_BOOL
+    9                | '-' CTE_ENTERA
+   10                | '-' CTE_REAL
+
+   11 declaraciones_variables: ε
+   12                        | declaraciones_variables declaracion_variable
+
+   13 declaracion_variable: VAR ID ':' tipo ';'
+   14                     | VAR ID ':' tipo '=' expresion ';'
+   15                     | VAR error ';'
+
+   16 tipo: INT
+   17     | REAL
+   18     | BOOL
+
+   19 instrucciones: ε
+   20              | instrucciones instruccion
+
+   21 instruccion: ID '=' expresion ';'
+   22            | PRINT '(' expresion ')' ';'
+   23            | PRINT '(' CTE_CADENA ')' ';'
+   24            | READ '(' ID ')' ';'
+   25            | IF '(' expresion ')' bloque
+   26            | IF '(' expresion ')' bloque ELSE bloque
+   27            | FOR '(' ID '=' expresion direccion expresion ')' bloque
+   28            | error ';'
+
+   29 bloque: '{' instrucciones '}'
+
+   30 direccion: TO
+   31          | DOWNTO
+
+   32 expresion: ID
+   33          | CTE_ENTERA
+   34          | CTE_REAL
+   35          | CTE_BOOL
+   36          | '(' expresion ')'
+   37          | NOT expresion
+   38          | '-' expresion
+   39          | expresion POTENCIA_DOBLE expresion
+   40          | expresion '*' expresion
+   41          | expresion '/' expresion
+   42          | expresion '%' expresion
+   43          | expresion '+' expresion
+   44          | expresion '-' expresion
+   45          | expresion '<' expresion
+   46          | expresion '>' expresion
+   47          | expresion MENOR_IGUAL expresion
+   48          | expresion MAYOR_IGUAL expresion
+   49          | expresion IGUAL expresion
+   50          | expresion DISTINTO expresion
+   51          | expresion AND expresion
+   52          | expresion OR expresion
+
+
+Terminals, with rules where they appear
+
+    $end (0) 0
+    '%' (37) 42
+    '(' (40) 22 23 24 25 26 27 36
+    ')' (41) 22 23 24 25 26 27 36
+    '*' (42) 40
+    '+' (43) 43
+    '-' (45) 9 10 38 44
+    '/' (47) 41
+    ':' (58) 13 14
+    ';' (59) 4 5 13 14 15 21 22 23 24 28
+    '<' (60) 45
+    '=' (61) 4 14 21 27
+    '>' (62) 46
+    '{' (123) 1 29
+    '}' (125) 1 29
+    error (256) 5 15 28
+    PROGRAM (258) 1
+    VAR (259) 13 14 15
+    CONST (260) 4 5
+    INT (261) 16
+    REAL (262) 17
+    BOOL (263) 18
+    CTE_BOOL (264) 8 35
+    IF (265) 25 26
+    ELSE (266) 26
+    FOR (267) 27
+    TO (268) 30
+    DOWNTO (269) 31
+    PRINT (270) 22 23
+    READ (271) 24
+    AND (272) 51
+    OR (273) 52
+    NOT (274) 37
+    ID (275) 1 4 13 14 21 24 27 32
+    CTE_ENTERA (276) 6 9 33
+    CTE_REAL (277) 7 10 34
+    CTE_CADENA (278) 23
+    POTENCIA_DOBLE (279) 39
+    MENOR_IGUAL (280) 47
+    MAYOR_IGUAL (281) 48
+    IGUAL (282) 49
+    DISTINTO (283) 50
+    CAMBIO_SIGNO (284)
+
+
+Nonterminals, with rules where they appear
+
+    $accept (44)
+        on left: 0
+    raiz_programa_ml (45)
+        on left: 1
+        on right: 0
+    declaraciones_constantes (46)
+        on left: 2 3
+        on right: 1 3
+    declaracion_constante (47)
+        on left: 4 5
+        on right: 3
+    valor_constante (48)
+        on left: 6 7 8 9 10
+        on right: 4
+    declaraciones_variables (49)
+        on left: 11 12
+        on right: 1 12
+    declaracion_variable (50)
+        on left: 13 14 15
+        on right: 12
+    tipo (51)
+        on left: 16 17 18
+        on right: 13 14
+    instrucciones (52)
+        on left: 19 20
+        on right: 1 20 29
+    instruccion (53)
+        on left: 21 22 23 24 25 26 27 28
+        on right: 20
+    bloque (54)
+        on left: 29
+        on right: 25 26 27
+    direccion (55)
+        on left: 30 31
+        on right: 27
+    expresion (56)
+        on left: 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
+        on right: 14 21 22 25 26 27 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52
+
+
+State 0
+
+    0 $accept: • raiz_programa_ml $end
+
+    PROGRAM  shift, and go to state 1
+
+    raiz_programa_ml  go to state 2
+
+
+State 1
+
+    1 raiz_programa_ml: PROGRAM • ID '{' declaraciones_constantes declaraciones_variables instrucciones '}'
+
+    ID  shift, and go to state 3
+
+
+State 2
+
+    0 $accept: raiz_programa_ml • $end
+
+    $end  shift, and go to state 4
+
+
+State 3
+
+    1 raiz_programa_ml: PROGRAM ID • '{' declaraciones_constantes declaraciones_variables instrucciones '}'
+
+    '{'  shift, and go to state 5
+
+
+State 4
+
+    0 $accept: raiz_programa_ml $end •
+
+    $default  accept
+
+
+State 5
+
+    1 raiz_programa_ml: PROGRAM ID '{' • declaraciones_constantes declaraciones_variables instrucciones '}'
+
+    $default  reduce using rule 2 (declaraciones_constantes)
+
+    declaraciones_constantes  go to state 6
+
+
+State 6
+
+    1 raiz_programa_ml: PROGRAM ID '{' declaraciones_constantes • declaraciones_variables instrucciones '}'
+    3 declaraciones_constantes: declaraciones_constantes • declaracion_constante
+
+    CONST  shift, and go to state 7
+
+    $default  reduce using rule 11 (declaraciones_variables)
+
+    declaracion_constante    go to state 8
+    declaraciones_variables  go to state 9
+
+
+State 7
+
+    4 declaracion_constante: CONST • ID '=' valor_constante ';'
+    5                      | CONST • error ';'
+
+    error  shift, and go to state 10
+    ID     shift, and go to state 11
+
+
+State 8
+
+    3 declaraciones_constantes: declaraciones_constantes declaracion_constante •
+
+    $default  reduce using rule 3 (declaraciones_constantes)
+
+
+State 9
+
+    1 raiz_programa_ml: PROGRAM ID '{' declaraciones_constantes declaraciones_variables • instrucciones '}'
+   12 declaraciones_variables: declaraciones_variables • declaracion_variable
+
+    VAR  shift, and go to state 12
+
+    $default  reduce using rule 19 (instrucciones)
+
+    declaracion_variable  go to state 13
+    instrucciones         go to state 14
+
+
+State 10
+
+    5 declaracion_constante: CONST error • ';'
+
+    ';'  shift, and go to state 15
+
+
+State 11
+
+    4 declaracion_constante: CONST ID • '=' valor_constante ';'
+
+    '='  shift, and go to state 16
+
+
+State 12
+
+   13 declaracion_variable: VAR • ID ':' tipo ';'
+   14                     | VAR • ID ':' tipo '=' expresion ';'
+   15                     | VAR • error ';'
+
+    error  shift, and go to state 17
+    ID     shift, and go to state 18
+
+
+State 13
+
+   12 declaraciones_variables: declaraciones_variables declaracion_variable •
+
+    $default  reduce using rule 12 (declaraciones_variables)
+
+
+State 14
+
+    1 raiz_programa_ml: PROGRAM ID '{' declaraciones_constantes declaraciones_variables instrucciones • '}'
+   20 instrucciones: instrucciones • instruccion
+
+    error  shift, and go to state 19
+    IF     shift, and go to state 20
+    FOR    shift, and go to state 21
+    PRINT  shift, and go to state 22
+    READ   shift, and go to state 23
+    ID     shift, and go to state 24
+    '}'    shift, and go to state 25
+
+    instruccion  go to state 26
+
+
+State 15
+
+    5 declaracion_constante: CONST error ';' •
+
+    $default  reduce using rule 5 (declaracion_constante)
+
+
+State 16
+
+    4 declaracion_constante: CONST ID '=' • valor_constante ';'
+
+    CTE_BOOL    shift, and go to state 27
+    CTE_ENTERA  shift, and go to state 28
+    CTE_REAL    shift, and go to state 29
+    '-'         shift, and go to state 30
+
+    valor_constante  go to state 31
+
+
+State 17
+
+   15 declaracion_variable: VAR error • ';'
+
+    ';'  shift, and go to state 32
+
+
+State 18
+
+   13 declaracion_variable: VAR ID • ':' tipo ';'
+   14                     | VAR ID • ':' tipo '=' expresion ';'
+
+    ':'  shift, and go to state 33
+
+
+State 19
+
+   28 instruccion: error • ';'
+
+    ';'  shift, and go to state 34
+
+
+State 20
+
+   25 instruccion: IF • '(' expresion ')' bloque
+   26            | IF • '(' expresion ')' bloque ELSE bloque
+
+    '('  shift, and go to state 35
+
+
+State 21
+
+   27 instruccion: FOR • '(' ID '=' expresion direccion expresion ')' bloque
+
+    '('  shift, and go to state 36
+
+
+State 22
+
+   22 instruccion: PRINT • '(' expresion ')' ';'
+   23            | PRINT • '(' CTE_CADENA ')' ';'
+
+    '('  shift, and go to state 37
+
+
+State 23
+
+   24 instruccion: READ • '(' ID ')' ';'
+
+    '('  shift, and go to state 38
+
+
+State 24
+
+   21 instruccion: ID • '=' expresion ';'
+
+    '='  shift, and go to state 39
+
+
+State 25
+
+    1 raiz_programa_ml: PROGRAM ID '{' declaraciones_constantes declaraciones_variables instrucciones '}' •
+
+    $default  reduce using rule 1 (raiz_programa_ml)
+
+
+State 26
+
+   20 instrucciones: instrucciones instruccion •
+
+    $default  reduce using rule 20 (instrucciones)
+
+
+State 27
+
+    8 valor_constante: CTE_BOOL •
+
+    $default  reduce using rule 8 (valor_constante)
+
+
+State 28
+
+    6 valor_constante: CTE_ENTERA •
+
+    $default  reduce using rule 6 (valor_constante)
+
+
+State 29
+
+    7 valor_constante: CTE_REAL •
+
+    $default  reduce using rule 7 (valor_constante)
+
+
+State 30
+
+    9 valor_constante: '-' • CTE_ENTERA
+   10                | '-' • CTE_REAL
+
+    CTE_ENTERA  shift, and go to state 40
+    CTE_REAL    shift, and go to state 41
+
+
+State 31
+
+    4 declaracion_constante: CONST ID '=' valor_constante • ';'
+
+    ';'  shift, and go to state 42
+
+
+State 32
+
+   15 declaracion_variable: VAR error ';' •
+
+    $default  reduce using rule 15 (declaracion_variable)
+
+
+State 33
+
+   13 declaracion_variable: VAR ID ':' • tipo ';'
+   14                     | VAR ID ':' • tipo '=' expresion ';'
+
+    INT   shift, and go to state 43
+    REAL  shift, and go to state 44
+    BOOL  shift, and go to state 45
+
+    tipo  go to state 46
+
+
+State 34
+
+   28 instruccion: error ';' •
+
+    $default  reduce using rule 28 (instruccion)
+
+
+State 35
+
+   25 instruccion: IF '(' • expresion ')' bloque
+   26            | IF '(' • expresion ')' bloque ELSE bloque
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 54
+
+
+State 36
+
+   27 instruccion: FOR '(' • ID '=' expresion direccion expresion ')' bloque
+
+    ID  shift, and go to state 55
+
+
+State 37
+
+   22 instruccion: PRINT '(' • expresion ')' ';'
+   23            | PRINT '(' • CTE_CADENA ')' ';'
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    CTE_CADENA  shift, and go to state 56
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 57
+
+
+State 38
+
+   24 instruccion: READ '(' • ID ')' ';'
+
+    ID  shift, and go to state 58
+
+
+State 39
+
+   21 instruccion: ID '=' • expresion ';'
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 59
+
+
+State 40
+
+    9 valor_constante: '-' CTE_ENTERA •
+
+    $default  reduce using rule 9 (valor_constante)
+
+
+State 41
+
+   10 valor_constante: '-' CTE_REAL •
+
+    $default  reduce using rule 10 (valor_constante)
+
+
+State 42
+
+    4 declaracion_constante: CONST ID '=' valor_constante ';' •
+
+    $default  reduce using rule 4 (declaracion_constante)
+
+
+State 43
+
+   16 tipo: INT •
+
+    $default  reduce using rule 16 (tipo)
+
+
+State 44
+
+   17 tipo: REAL •
+
+    $default  reduce using rule 17 (tipo)
+
+
+State 45
+
+   18 tipo: BOOL •
+
+    $default  reduce using rule 18 (tipo)
+
+
+State 46
+
+   13 declaracion_variable: VAR ID ':' tipo • ';'
+   14                     | VAR ID ':' tipo • '=' expresion ';'
+
+    '='  shift, and go to state 60
+    ';'  shift, and go to state 61
+
+
+State 47
+
+   35 expresion: CTE_BOOL •
+
+    $default  reduce using rule 35 (expresion)
+
+
+State 48
+
+   37 expresion: NOT • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 62
+
+
+State 49
+
+   32 expresion: ID •
+
+    $default  reduce using rule 32 (expresion)
+
+
+State 50
+
+   33 expresion: CTE_ENTERA •
+
+    $default  reduce using rule 33 (expresion)
+
+
+State 51
+
+   34 expresion: CTE_REAL •
+
+    $default  reduce using rule 34 (expresion)
+
+
+State 52
+
+   38 expresion: '-' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 63
+
+
+State 53
+
+   36 expresion: '(' • expresion ')'
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 64
+
+
+State 54
+
+   25 instruccion: IF '(' expresion • ')' bloque
+   26            | IF '(' expresion • ')' bloque ELSE bloque
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ')'             shift, and go to state 79
+
+
+State 55
+
+   27 instruccion: FOR '(' ID • '=' expresion direccion expresion ')' bloque
+
+    '='  shift, and go to state 80
+
+
+State 56
+
+   23 instruccion: PRINT '(' CTE_CADENA • ')' ';'
+
+    ')'  shift, and go to state 81
+
+
+State 57
+
+   22 instruccion: PRINT '(' expresion • ')' ';'
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ')'             shift, and go to state 82
+
+
+State 58
+
+   24 instruccion: READ '(' ID • ')' ';'
+
+    ')'  shift, and go to state 83
+
+
+State 59
+
+   21 instruccion: ID '=' expresion • ';'
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ';'             shift, and go to state 84
+
+
+State 60
+
+   14 declaracion_variable: VAR ID ':' tipo '=' • expresion ';'
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 85
+
+
+State 61
+
+   13 declaracion_variable: VAR ID ':' tipo ';' •
+
+    $default  reduce using rule 13 (declaracion_variable)
+
+
+State 62
+
+   37 expresion: NOT expresion •
+   39          | expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    $default  reduce using rule 37 (expresion)
+
+
+State 63
+
+   38 expresion: '-' expresion •
+   39          | expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    $default  reduce using rule 38 (expresion)
+
+
+State 64
+
+   36 expresion: '(' expresion • ')'
+   39          | expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ')'             shift, and go to state 86
+
+
+State 65
+
+   51 expresion: expresion AND • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 87
+
+
+State 66
+
+   52 expresion: expresion OR • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 88
+
+
+State 67
+
+   39 expresion: expresion POTENCIA_DOBLE • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 89
+
+
+State 68
+
+   47 expresion: expresion MENOR_IGUAL • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 90
+
+
+State 69
+
+   48 expresion: expresion MAYOR_IGUAL • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 91
+
+
+State 70
+
+   49 expresion: expresion IGUAL • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 92
+
+
+State 71
+
+   50 expresion: expresion DISTINTO • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 93
+
+
+State 72
+
+   45 expresion: expresion '<' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 94
+
+
+State 73
+
+   46 expresion: expresion '>' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 95
+
+
+State 74
+
+   43 expresion: expresion '+' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 96
+
+
+State 75
+
+   44 expresion: expresion '-' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 97
+
+
+State 76
+
+   40 expresion: expresion '*' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 98
+
+
+State 77
+
+   41 expresion: expresion '/' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 99
+
+
+State 78
+
+   42 expresion: expresion '%' • expresion
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 100
+
+
+State 79
+
+   25 instruccion: IF '(' expresion ')' • bloque
+   26            | IF '(' expresion ')' • bloque ELSE bloque
+
+    '{'  shift, and go to state 101
+
+    bloque  go to state 102
+
+
+State 80
+
+   27 instruccion: FOR '(' ID '=' • expresion direccion expresion ')' bloque
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 103
+
+
+State 81
+
+   23 instruccion: PRINT '(' CTE_CADENA ')' • ';'
+
+    ';'  shift, and go to state 104
+
+
+State 82
+
+   22 instruccion: PRINT '(' expresion ')' • ';'
+
+    ';'  shift, and go to state 105
+
+
+State 83
+
+   24 instruccion: READ '(' ID ')' • ';'
+
+    ';'  shift, and go to state 106
+
+
+State 84
+
+   21 instruccion: ID '=' expresion ';' •
+
+    $default  reduce using rule 21 (instruccion)
+
+
+State 85
+
+   14 declaracion_variable: VAR ID ':' tipo '=' expresion • ';'
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ';'             shift, and go to state 107
+
+
+State 86
+
+   36 expresion: '(' expresion ')' •
+
+    $default  reduce using rule 36 (expresion)
+
+
+State 87
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   51          | expresion AND expresion •
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    $default  reduce using rule 51 (expresion)
+
+
+State 88
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+   52          | expresion OR expresion •
+
+    AND             shift, and go to state 65
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    $default  reduce using rule 52 (expresion)
+
+
+State 89
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   39          | expresion POTENCIA_DOBLE expresion •
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+
+    $default  reduce using rule 39 (expresion)
+
+
+State 90
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   47          | expresion MENOR_IGUAL expresion •
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 47 (expresion)
+
+
+State 91
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   48          | expresion MAYOR_IGUAL expresion •
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 48 (expresion)
+
+
+State 92
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   49          | expresion IGUAL expresion •
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 49 (expresion)
+
+
+State 93
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   50          | expresion DISTINTO expresion •
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 50 (expresion)
+
+
+State 94
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   45          | expresion '<' expresion •
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 45 (expresion)
+
+
+State 95
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   46          | expresion '>' expresion •
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    MENOR_IGUAL  error (nonassociative)
+    MAYOR_IGUAL  error (nonassociative)
+    IGUAL        error (nonassociative)
+    DISTINTO     error (nonassociative)
+    '<'          error (nonassociative)
+    '>'          error (nonassociative)
+
+    $default  reduce using rule 46 (expresion)
+
+
+State 96
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   43          | expresion '+' expresion •
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    $default  reduce using rule 43 (expresion)
+
+
+State 97
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   44          | expresion '-' expresion •
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    $default  reduce using rule 44 (expresion)
+
+
+State 98
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   40          | expresion '*' expresion •
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+
+    $default  reduce using rule 40 (expresion)
+
+
+State 99
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   41          | expresion '/' expresion •
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+
+    $default  reduce using rule 41 (expresion)
+
+
+State 100
+
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   42          | expresion '%' expresion •
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    POTENCIA_DOBLE  shift, and go to state 67
+
+    $default  reduce using rule 42 (expresion)
+
+
+State 101
+
+   29 bloque: '{' • instrucciones '}'
+
+    $default  reduce using rule 19 (instrucciones)
+
+    instrucciones  go to state 108
+
+
+State 102
+
+   25 instruccion: IF '(' expresion ')' bloque •
+   26            | IF '(' expresion ')' bloque • ELSE bloque
+
+    ELSE  shift, and go to state 109
+
+    $default  reduce using rule 25 (instruccion)
+
+
+State 103
+
+   27 instruccion: FOR '(' ID '=' expresion • direccion expresion ')' bloque
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    TO              shift, and go to state 110
+    DOWNTO          shift, and go to state 111
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+
+    direccion  go to state 112
+
+
+State 104
+
+   23 instruccion: PRINT '(' CTE_CADENA ')' ';' •
+
+    $default  reduce using rule 23 (instruccion)
+
+
+State 105
+
+   22 instruccion: PRINT '(' expresion ')' ';' •
+
+    $default  reduce using rule 22 (instruccion)
+
+
+State 106
+
+   24 instruccion: READ '(' ID ')' ';' •
+
+    $default  reduce using rule 24 (instruccion)
+
+
+State 107
+
+   14 declaracion_variable: VAR ID ':' tipo '=' expresion ';' •
+
+    $default  reduce using rule 14 (declaracion_variable)
+
+
+State 108
+
+   20 instrucciones: instrucciones • instruccion
+   29 bloque: '{' instrucciones • '}'
+
+    error  shift, and go to state 19
+    IF     shift, and go to state 20
+    FOR    shift, and go to state 21
+    PRINT  shift, and go to state 22
+    READ   shift, and go to state 23
+    ID     shift, and go to state 24
+    '}'    shift, and go to state 113
+
+    instruccion  go to state 26
+
+
+State 109
+
+   26 instruccion: IF '(' expresion ')' bloque ELSE • bloque
+
+    '{'  shift, and go to state 101
+
+    bloque  go to state 114
+
+
+State 110
+
+   30 direccion: TO •
+
+    $default  reduce using rule 30 (direccion)
+
+
+State 111
+
+   31 direccion: DOWNTO •
+
+    $default  reduce using rule 31 (direccion)
+
+
+State 112
+
+   27 instruccion: FOR '(' ID '=' expresion direccion • expresion ')' bloque
+
+    CTE_BOOL    shift, and go to state 47
+    NOT         shift, and go to state 48
+    ID          shift, and go to state 49
+    CTE_ENTERA  shift, and go to state 50
+    CTE_REAL    shift, and go to state 51
+    '-'         shift, and go to state 52
+    '('         shift, and go to state 53
+
+    expresion  go to state 115
+
+
+State 113
+
+   29 bloque: '{' instrucciones '}' •
+
+    $default  reduce using rule 29 (bloque)
+
+
+State 114
+
+   26 instruccion: IF '(' expresion ')' bloque ELSE bloque •
+
+    $default  reduce using rule 26 (instruccion)
+
+
+State 115
+
+   27 instruccion: FOR '(' ID '=' expresion direccion expresion • ')' bloque
+   39 expresion: expresion • POTENCIA_DOBLE expresion
+   40          | expresion • '*' expresion
+   41          | expresion • '/' expresion
+   42          | expresion • '%' expresion
+   43          | expresion • '+' expresion
+   44          | expresion • '-' expresion
+   45          | expresion • '<' expresion
+   46          | expresion • '>' expresion
+   47          | expresion • MENOR_IGUAL expresion
+   48          | expresion • MAYOR_IGUAL expresion
+   49          | expresion • IGUAL expresion
+   50          | expresion • DISTINTO expresion
+   51          | expresion • AND expresion
+   52          | expresion • OR expresion
+
+    AND             shift, and go to state 65
+    OR              shift, and go to state 66
+    POTENCIA_DOBLE  shift, and go to state 67
+    MENOR_IGUAL     shift, and go to state 68
+    MAYOR_IGUAL     shift, and go to state 69
+    IGUAL           shift, and go to state 70
+    DISTINTO        shift, and go to state 71
+    '<'             shift, and go to state 72
+    '>'             shift, and go to state 73
+    '+'             shift, and go to state 74
+    '-'             shift, and go to state 75
+    '*'             shift, and go to state 76
+    '/'             shift, and go to state 77
+    '%'             shift, and go to state 78
+    ')'             shift, and go to state 116
+
+
+State 116
+
+   27 instruccion: FOR '(' ID '=' expresion direccion expresion ')' • bloque
+
+    '{'  shift, and go to state 101
+
+    bloque  go to state 117
+
+
+State 117
+
+   27 instruccion: FOR '(' ID '=' expresion direccion expresion ')' bloque •
+
+    $default  reduce using rule 27 (instruccion)

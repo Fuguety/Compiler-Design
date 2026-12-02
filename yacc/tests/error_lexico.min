@@ -1,0 +1,3 @@
+program errores {
+    print("sin cerrar);
+}

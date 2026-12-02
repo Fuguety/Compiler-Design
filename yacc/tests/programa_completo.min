@@ -1,0 +1,29 @@
+program circulo {
+    const PI = 3.1416;
+    const REPETICIONES = 3;
+    const MINIMO = -5;
+    const AJUSTE = -0.25;
+    const ACTIVO = true;
+
+    var radio:real;
+    var area:real;
+    var i:int = 0;
+    var valido:bool;
+
+    print("Introduce el radio: ");
+    read(radio);
+    valido = radio > 0;
+    if (valido) {
+        area = PI * radio * radio;
+        print("Área calculada:");
+        print(area);
+    } else {
+        print("El radio debe ser positivo");
+    }
+    for (i = 1 to REPETICIONES) {
+        print(i);
+    }
+    for (i = 10 downto 1) {
+        print(not false or i ** 2 * -3 < 100 and ACTIVO);
+    }
+}

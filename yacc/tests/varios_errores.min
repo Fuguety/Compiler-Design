@@ -1,0 +1,7 @@
+program errores {
+    var a:int;
+    a = ;
+    read(a);
+    print(1 2);
+    a = 3;
+}
