@@ -1,0 +1,3 @@
+program incorrecto {
+    var valor:int = "texto";
+}

@@ -163,6 +163,6 @@ int main(int cantidad_argumentos, char *argumentos[])
 
     printf("Análisis sintáctico completado correctamente.\n");
     printf("Número de líneas: %d\n",
-           hay_entrada_ml ? acumula_saltos_ml - ultimo_fue_salto_ml : acumula_saltos_ml);
+           hay_entrada_ml ? acumula_saltos_ml - ultimo_fue_salto_ml : 0);
     return EXIT_SUCCESS;
 }
