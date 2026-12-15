@@ -1,0 +1,2 @@
+LÍNEA 1. ERROR SINTÁCTICO: syntax error, unexpected end of file, expecting PROGRAM [MY-4K]
+Análisis finalizado con 1 errores sintácticos, 0 errores léxicos y 0 errores semánticos.

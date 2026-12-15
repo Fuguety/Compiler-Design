@@ -1,0 +1,21 @@
+LÍNEA 2. ERROR SEMÁNTICO: no se puede asignar un valor real a una variable int
+LÍNEA 3. ERROR SEMÁNTICO: no se puede asignar un valor bool a una variable real
+LÍNEA 4. ERROR SEMÁNTICO: no se puede asignar un valor int a una variable bool
+LÍNEA 5. ERROR SEMÁNTICO: operandos incompatibles con '+'
+LÍNEA 6. ERROR SEMÁNTICO: operandos incompatibles con '-'
+LÍNEA 7. ERROR SEMÁNTICO: operandos incompatibles con '*'
+LÍNEA 8. ERROR SEMÁNTICO: operandos incompatibles con '/'
+LÍNEA 9. ERROR SEMÁNTICO: operandos incompatibles con '%'
+LÍNEA 10. ERROR SEMÁNTICO: operandos incompatibles con '**'
+LÍNEA 11. ERROR SEMÁNTICO: operando incompatible con '-'
+LÍNEA 12. ERROR SEMÁNTICO: operando incompatible con 'not'
+LÍNEA 13. ERROR SEMÁNTICO: operandos incompatibles con '<'
+LÍNEA 14. ERROR SEMÁNTICO: operandos incompatibles con '=='
+LÍNEA 15. ERROR SEMÁNTICO: operandos incompatibles con '!='
+LÍNEA 16. ERROR SEMÁNTICO: operandos incompatibles con 'and'
+LÍNEA 17. ERROR SEMÁNTICO: operandos incompatibles con 'or'
+LÍNEA 18. ERROR SEMÁNTICO: la condición del if debe ser de tipo bool
+LÍNEA 19. ERROR SEMÁNTICO: el límite inicial debe ser int
+LÍNEA 19. ERROR SEMÁNTICO: el límite final debe ser int
+LÍNEA 19. ERROR SEMÁNTICO: la variable de control debe ser int
+Análisis finalizado con 0 errores sintácticos, 0 errores léxicos y 20 errores semánticos.

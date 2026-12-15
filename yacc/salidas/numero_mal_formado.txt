@@ -1,0 +1,3 @@
+LINEA 2. ERROR LEXICO: constante numerica mal formada: 12abc [ML-7Q]
+LÍNEA 2. ERROR SINTÁCTICO: syntax error, unexpected ';', expecting CTE_BOOL or CTE_ENTERA or CTE_REAL or '-' [MY-4K]
+Análisis finalizado con 1 errores sintácticos, 1 errores léxicos y 0 errores semánticos.

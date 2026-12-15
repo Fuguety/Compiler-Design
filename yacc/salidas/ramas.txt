@@ -1,0 +1,3 @@
+LÍNEA 7. ERROR SEMÁNTICO: variable 'dato' utilizada sin inicializar
+LÍNEA 10. ERROR SEMÁNTICO: variable 'otro' utilizada sin inicializar
+Análisis finalizado con 0 errores sintácticos, 0 errores léxicos y 2 errores semánticos.

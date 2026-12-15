@@ -1,0 +1,10 @@
+LÍNEA 3. ERROR SEMÁNTICO: identificador 'FIJO' ya declarado
+LÍNEA 4. ERROR SEMÁNTICO: identificador 'FIJO' ya declarado
+LÍNEA 6. ERROR SEMÁNTICO: identificador 'dato' ya declarado
+LÍNEA 7. ERROR SEMÁNTICO: no se puede asignar un valor bool a una variable int
+LÍNEA 8. ERROR SEMÁNTICO: variable 'valor' utilizada sin inicializar
+LÍNEA 9. ERROR SEMÁNTICO: identificador 'otro' no declarado
+LÍNEA 10. ERROR SEMÁNTICO: identificador 'otro' no declarado
+LÍNEA 11. ERROR SEMÁNTICO: no se puede modificar la constante 'FIJO'
+LÍNEA 12. ERROR SEMÁNTICO: identificador 'otro' no declarado
+Análisis finalizado con 0 errores sintácticos, 0 errores léxicos y 9 errores semánticos.

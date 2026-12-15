@@ -1,0 +1,16 @@
+program tipos {
+    const NEG = -2;
+    var i:int;
+    var total:real = NEG;
+    var listo:bool = true;
+    var resultado:int;
+    read(i);
+    total = (i + 1) / 2;
+    listo = i <= total and total >= 0 or not false;
+    print((listo == true) != (i == total));
+    if (listo) {
+        if (i != 0) { resultado = i % 2; } else { resultado = 0; }
+    } else { read(resultado); }
+    print(resultado ** 2 ** 3);
+    for (i = NEG to resultado) { print(i); }
+}

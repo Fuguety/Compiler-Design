@@ -2,6 +2,7 @@
 %{
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include "minilang.tab.h"
 
 int acumula_saltos_ml = 1;
@@ -11,7 +12,7 @@ int ultimo_fue_salto_ml = 0;
 static int linea_inicio_comentario = 0;
 
 /* Conserva el número de líneas incluso si el archivo termina con un salto. */
-#define YY_USER_ACTION hay_entrada_ml = 1; ultimo_fue_salto_ml = 0;
+#define YY_USER_ACTION yylloc.first_line = yylloc.last_line = acumula_saltos_ml; hay_entrada_ml = 1; ultimo_fue_salto_ml = 0;
 
 static void error_lexico(const char *descripcion);
 %}
@@ -80,7 +81,14 @@ cadena          \"[^\"\r\n]*\"
 {digito}+\.{digito}*\.[0-9.]*([eE][+-]?{digito}*)? { error_lexico("constante numerica mal formada"); }
 \.{digito}+({exponente})? { error_lexico("constante numerica mal formada"); }
 {entero}         { return CTE_ENTERA; }
-{identificador}  { return ID; }
+{identificador}  {
+                    yylval.nombre = strdup(yytext);
+                    if (!yylval.nombre)
+                    {
+                        YY_FATAL_ERROR("Sin memoria para el identificador");
+                    }
+                    return ID;
+                  }
 
 [ \t]+           { /* Espacios. */ }
 \r\n             { hay_entrada_ml = 1; acumula_saltos_ml++; ultimo_fue_salto_ml = 1; }
@@ -88,7 +96,11 @@ cadena          \"[^\"\r\n]*\"
 \r               { hay_entrada_ml = 1; acumula_saltos_ml++; ultimo_fue_salto_ml = 1; }
 .                { error_lexico("caracter no reconocido"); }
 
+<<EOF>>          { yylloc.first_line = acumula_saltos_ml; return 0; }
+
 %%
+
+
 
 static void error_lexico(const char *descripcion)
 {

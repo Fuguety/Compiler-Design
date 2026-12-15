@@ -1,0 +1,3 @@
+LINEA 2. ERROR LEXICO: comentario de varias lineas sin cerrar [ML-7Q]
+LÍNEA 3. ERROR SINTÁCTICO: syntax error, unexpected end of file [MY-4K]
+Análisis finalizado con 1 errores sintácticos, 1 errores léxicos y 0 errores semánticos.

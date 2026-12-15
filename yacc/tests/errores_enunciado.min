@@ -1,0 +1,16 @@
+program errores {
+    const PI = 3.1416;
+
+    var a:int;
+    var b:real;
+
+    b = a + 2.0;
+    c = 10;
+    a = 3.5;
+    PI = 3.14;
+    read(PI);
+
+    if (a + 1) {
+        print(a);
+    }
+}

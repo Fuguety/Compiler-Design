@@ -1,0 +1,13 @@
+program caminos {
+    var condicion:bool;
+    var dato:int;
+    var otro:int;
+    var i:int;
+    read(condicion);
+    if (condicion) { dato = 1; } else { print(dato); }
+    print(dato);
+    for (i = 1 to 0) { otro = i; }
+    print(otro);
+    if (condicion) { read(dato); }
+    print(dato);
+}

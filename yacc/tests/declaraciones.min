@@ -1,0 +1,13 @@
+program nombres {
+    const FIJO = 1;
+    const FIJO = false;
+    var FIJO:real;
+    var dato:int;
+    var dato:bool;
+    var valor:int = false;
+    print(valor);
+    read(otro);
+    print(otro);
+    for (FIJO = 1 to 3) {}
+    for (otro = 1 to 3) {}
+}

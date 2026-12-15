@@ -1,0 +1,9 @@
+{
+  "name": "minilang",
+  "private": true,
+  "scripts": {
+    "build": "wsl.exe -d Ubuntu make -C lex && wsl.exe -d Ubuntu make -C yacc",
+    "run": "wsl.exe -d Ubuntu make -C yacc && wsl.exe -d Ubuntu ./yacc/build/minilang yacc/tests/programa_completo.min",
+    "test": "wsl.exe -d Ubuntu make -C lex test OUTPUT_DIR=build && wsl.exe -d Ubuntu make -C yacc test"
+  }
+}

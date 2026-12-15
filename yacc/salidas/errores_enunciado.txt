@@ -1,0 +1,7 @@
+LÍNEA 7. ERROR SEMÁNTICO: variable 'a' utilizada sin inicializar
+LÍNEA 8. ERROR SEMÁNTICO: identificador 'c' no declarado
+LÍNEA 9. ERROR SEMÁNTICO: no se puede asignar un valor real a una variable int
+LÍNEA 10. ERROR SEMÁNTICO: no se puede modificar la constante 'PI'
+LÍNEA 11. ERROR SEMÁNTICO: no se puede leer sobre la constante 'PI'
+LÍNEA 13. ERROR SEMÁNTICO: la condición del if debe ser de tipo bool
+Análisis finalizado con 0 errores sintácticos, 0 errores léxicos y 6 errores semánticos.
